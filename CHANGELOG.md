@@ -18,6 +18,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   instead), and APIs that call `Equals` internally, such as
   `List<T>.Contains`. Compare the underlying values instead, e.g.
   `a.Name.TextValue == b.Name.TextValue`.
+- **Breaking:** Updated the `Pure.Primitives` dependency from 3.8.0 to 4.0.0.
+  The `Name` of every column type now also throws from `Equals`, so compare
+  its `TextValue` instead.
 
 ## [2.2.0] — 2026-11-11
 
