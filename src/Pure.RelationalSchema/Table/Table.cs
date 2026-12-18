@@ -20,6 +20,11 @@ public sealed record Table : ITable
 
     public IEnumerable<IIndex> Indexes { get; }
 
+    public bool Equals(Table? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -8,6 +8,11 @@ public sealed record UuidColumnType : IColumnType
 {
     public IString Name { get; } = new String("uuid");
 
+    public bool Equals(UuidColumnType? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

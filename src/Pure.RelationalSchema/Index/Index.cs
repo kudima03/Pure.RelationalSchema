@@ -16,6 +16,11 @@ public sealed record Index : IIndex
 
     public IEnumerable<IColumn> Columns { get; }
 
+    public bool Equals(Index? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

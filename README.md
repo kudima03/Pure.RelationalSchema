@@ -11,6 +11,8 @@ Concrete implementations of the relational schema domain model for the **Pure** 
 
 `Pure.RelationalSchema` provides sealed record implementations of the abstract relational schema interfaces defined in `Pure.RelationalSchema.Abstractions`. All types use `IString` and `IBool` from `Pure.Primitives` instead of raw CLR primitives, keeping the domain model consistent with the broader Pure ecosystem.
 
+All types throw `NotSupportedException` from `Equals`, `GetHashCode` and `ToString`. Compare the underlying values instead, e.g. `a.Name.TextValue == b.Name.TextValue`.
+
 ## Domain Model
 
 | Type | Implements | Description |

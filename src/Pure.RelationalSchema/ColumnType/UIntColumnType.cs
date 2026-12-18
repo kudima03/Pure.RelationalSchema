@@ -8,6 +8,11 @@ public sealed record UIntColumnType : IColumnType
 {
     public IString Name { get; } = new String("uint");
 
+    public bool Equals(UIntColumnType? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -110,6 +110,39 @@ public sealed record ForeignKeyTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new _ForeignKey(
+                new RandomTable(),
+                [new RandomColumn()],
+                new RandomTable(),
+                [new RandomColumn()]
+            ).Equals(
+                new _ForeignKey(
+                    new RandomTable(),
+                    [new RandomColumn()],
+                    new RandomTable(),
+                    [new RandomColumn()]
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new _ForeignKey(
+                new RandomTable(),
+                [new RandomColumn()],
+                new RandomTable(),
+                [new RandomColumn()]
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

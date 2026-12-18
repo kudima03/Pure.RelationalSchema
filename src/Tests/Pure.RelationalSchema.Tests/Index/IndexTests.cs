@@ -30,6 +30,26 @@ public sealed record IndexTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new _Index(new RandomBool(), new RandomColumnsCollection()).Equals(
+                new _Index(new RandomBool(), new RandomColumnsCollection())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new _Index(new RandomBool(), new RandomColumnsCollection()).Equals(
+                new object()
+            )
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

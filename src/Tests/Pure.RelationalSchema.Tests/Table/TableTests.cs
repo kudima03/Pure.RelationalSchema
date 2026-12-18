@@ -48,6 +48,36 @@ public sealed record TableTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new _Table(
+                new RandomString(),
+                new RandomColumnsCollection(),
+                new RandomIndexesCollection()
+            ).Equals(
+                new _Table(
+                    new RandomString(),
+                    new RandomColumnsCollection(),
+                    new RandomIndexesCollection()
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new _Table(
+                new RandomString(),
+                new RandomColumnsCollection(),
+                new RandomIndexesCollection()
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

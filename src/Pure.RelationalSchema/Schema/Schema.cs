@@ -24,6 +24,11 @@ public sealed record Schema : ISchema
 
     public IEnumerable<IForeignKey> ForeignKeys { get; }
 
+    public bool Equals(Schema? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

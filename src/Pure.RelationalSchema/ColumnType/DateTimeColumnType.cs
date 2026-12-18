@@ -8,6 +8,11 @@ public sealed record DateTimeColumnType : IColumnType
 {
     public IString Name { get; } = new String("datetime");
 
+    public bool Equals(DateTimeColumnType? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
