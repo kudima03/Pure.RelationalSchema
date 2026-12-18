@@ -47,7 +47,7 @@ All column types implement `IColumnType` and expose a string `Name` property.
 ## Dependencies
 
 - [`Pure.RelationalSchema.Abstractions` 1.2.0](https://github.com/kudima03/Pure.RelationalSchema.Abstractions/tree/1.2.0) — abstract interfaces for the relational schema domain model (`ISchema`, `ITable`, `IColumn`, `IColumnType`, `IIndex`, `IForeignKey`)
-- [`Pure.Primitives` 4.0.0](https://github.com/kudima03/Pure.Primitives/tree/4.0.0) — concrete implementations of Pure primitive types (`IString`, `IBool`, etc.)
+- [`Pure.Primitives` 4.1.0](https://github.com/kudima03/Pure.Primitives/tree/4.1.0) — concrete implementations of Pure primitive types (`IString`, `IBool`, etc.)
 
 ## Target Frameworks
 
