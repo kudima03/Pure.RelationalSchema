@@ -14,6 +14,22 @@ public sealed record UShortColumnTypeTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new UShortColumnType().Equals(new UShortColumnType())
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new UShortColumnType().Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

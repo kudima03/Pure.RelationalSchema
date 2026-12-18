@@ -8,6 +8,11 @@ public sealed record FloatColumnType : IColumnType
 {
     public IString Name { get; } = new String("float");
 
+    public bool Equals(FloatColumnType? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

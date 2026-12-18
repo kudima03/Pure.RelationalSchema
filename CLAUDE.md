@@ -32,7 +32,7 @@ This is a **concrete implementation NuGet library**. Every public type is a `sea
 
 **Primitive types** (`IString`, `IBool`) come from `Pure.Primitives` — never use raw `string` or `bool` in domain model properties.
 
-All records override `GetHashCode()` and `ToString()` to throw `NotSupportedException` — this is intentional.
+All records implement `Equals()`, `GetHashCode()` and `ToString()` to throw `NotSupportedException` — this is intentional.
 
 **Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0. All types must remain AOT-compatible (`IsAotCompatible = true`).
 

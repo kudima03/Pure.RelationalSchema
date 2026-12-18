@@ -8,6 +8,11 @@ public sealed record DeterminedHashColumnType : IColumnType
 {
     public IString Name { get; } = new String("determined_hash");
 
+    public bool Equals(DeterminedHashColumnType? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

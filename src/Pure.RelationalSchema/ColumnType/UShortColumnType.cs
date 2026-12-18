@@ -8,6 +8,11 @@ public sealed record UShortColumnType : IColumnType
 {
     public IString Name { get; } = new String("ushort");
 
+    public bool Equals(UShortColumnType? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

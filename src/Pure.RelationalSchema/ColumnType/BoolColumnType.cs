@@ -8,6 +8,11 @@ public sealed record BoolColumnType : IColumnType
 {
     public IString Name { get; } = new String("bool");
 
+    public bool Equals(BoolColumnType? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

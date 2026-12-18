@@ -11,6 +11,8 @@ Concrete implementations of the relational schema domain model for the **Pure** 
 
 `Pure.RelationalSchema` provides sealed record implementations of the abstract relational schema interfaces defined in `Pure.RelationalSchema.Abstractions`. All types use `IString` and `IBool` from `Pure.Primitives` instead of raw CLR primitives, keeping the domain model consistent with the broader Pure ecosystem.
 
+All types throw `NotSupportedException` from `Equals`, `GetHashCode` and `ToString`. Compare the underlying values instead, e.g. `a.Name.TextValue == b.Name.TextValue`.
+
 ## Domain Model
 
 | Type | Implements | Description |
@@ -45,7 +47,7 @@ All column types implement `IColumnType` and expose a string `Name` property.
 ## Dependencies
 
 - [`Pure.RelationalSchema.Abstractions` 1.2.0](https://github.com/kudima03/Pure.RelationalSchema.Abstractions/tree/1.2.0) — abstract interfaces for the relational schema domain model (`ISchema`, `ITable`, `IColumn`, `IColumnType`, `IIndex`, `IForeignKey`)
-- [`Pure.Primitives` 3.6.4](https://github.com/kudima03/Pure.Primitives/tree/3.6.4) — concrete implementations of Pure primitive types (`IString`, `IBool`, etc.)
+- [`Pure.Primitives` 4.0.0](https://github.com/kudima03/Pure.Primitives/tree/4.0.0) — concrete implementations of Pure primitive types (`IString`, `IBool`, etc.)
 
 ## Target Frameworks
 

@@ -27,6 +27,11 @@ public sealed record ForeignKey : IForeignKey
 
     public IEnumerable<IColumn> ReferencedColumns { get; }
 
+    public bool Equals(ForeignKey? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -49,6 +49,36 @@ public sealed record SchemaTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new _Schema(
+                new RandomString(),
+                new RandomTablesCollection(),
+                new RandomForeignKeysCollection()
+            ).Equals(
+                new _Schema(
+                    new RandomString(),
+                    new RandomTablesCollection(),
+                    new RandomForeignKeysCollection()
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new _Schema(
+                new RandomString(),
+                new RandomTablesCollection(),
+                new RandomForeignKeysCollection()
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

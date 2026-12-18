@@ -6,6 +6,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** `Equals` now throws `NotSupportedException` on every type, as
+  `GetHashCode` and `ToString` already did. Previously, two instances built
+  from equal values could silently compare as different. This also affects
+  `==` and `!=` between two different instances of the same concrete type,
+  `x == null` on a non-null variable of a concrete type (use `x is null`
+  instead), and APIs that call `Equals` internally, such as
+  `List<T>.Contains`. Compare the underlying values instead, e.g.
+  `a.Name.TextValue == b.Name.TextValue`.
+- **Breaking:** Updated the `Pure.Primitives` dependency from 3.8.0 to 4.0.0.
+  The `Name` of every column type now also throws from `Equals`, so compare
+  its `TextValue` instead.
+
 ## [2.2.0] — 2026-11-11
 
 ### Added

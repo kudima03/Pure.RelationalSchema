@@ -16,6 +16,11 @@ public sealed record Column : IColumn
 
     public IColumnType Type { get; }
 
+    public bool Equals(Column? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
